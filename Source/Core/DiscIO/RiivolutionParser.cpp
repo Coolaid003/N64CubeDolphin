@@ -267,7 +267,7 @@ std::vector<Patch> Disc::GeneratePatches(const std::string& game_id) const
 
   const auto replace_variables =
       [&](std::string_view sv,
-          const std::vector<std::pair<std::string, std::string_view>>& replacements) {
+          const std::vector<std::pair<std::string, std::string>>& replacements) {
         std::string result;
         result.reserve(sv.size());
         while (!sv.empty())
@@ -308,7 +308,7 @@ std::vector<Patch> Disc::GeneratePatches(const std::string& game_id) const
         if (patch == m_patches.end())
           continue;
 
-        std::vector<std::pair<std::string, std::string_view>> replacements;
+        std::vector<std::pair<std::string, std::string>> replacements;
         replacements.emplace_back(std::pair{"{$__gameid}", game_id_no_region});
         replacements.emplace_back(std::pair{"{$__region}", game_region});
         replacements.emplace_back(std::pair{"{$__maker}", game_developer});
